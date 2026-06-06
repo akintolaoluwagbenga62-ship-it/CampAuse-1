@@ -1,0 +1,32 @@
+import { useState } from 'react';
+import { Calendar } from 'lucide-react';
+import { CHIPS } from '../../data/constants';
+
+export default function Events() {
+  const [filter, setFilter] = useState('all');
+
+  return (
+    <div className="fade-up">
+      <div className="chips">
+        {CHIPS.events.map((ch) => (
+          <button
+            key={ch.v}
+            className={`chip${filter === ch.v ? ' active' : ''}`}
+            onClick={() => setFilter(ch.v)}
+          >
+            {ch.l}
+          </button>
+        ))}
+      </div>
+      <div className="card">
+        <div className="empty">
+          <div className="empty-icon">
+            <Calendar size={22} strokeWidth={1.75} style={{ color: 'var(--text-muted)' }} />
+          </div>
+          <div className="empty-title">No events yet</div>
+          <div className="empty-desc">Events created from the app will appear here.</div>
+        </div>
+      </div>
+    </div>
+  );
+}
